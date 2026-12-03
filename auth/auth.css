@@ -477,7 +477,8 @@ a {
   stroke-linejoin: round;
 }
 
-.auth-form input[aria-invalid="true"] {
+.auth-form input[aria-invalid="true"],
+.auth-form input:user-invalid {
   border-color: #ff6b7d;
   box-shadow: 0 0 0 3px rgba(255, 107, 125, 0.16);
 }

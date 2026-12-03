@@ -10,6 +10,15 @@ html, body { overflow-x: clip; max-width: 100%; }
 a, button, input, select, textarea, summary, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 button:active, .nav-item:active, .mobile-dock a:active, .category-tabs button:active, .account-status-link:active, .follow-button:active { transform: scale(0.97); }
 .explorer-close { min-width: 44px !important; min-height: 44px !important; width: 44px !important; height: 44px !important; }
+/* 延遲繪製首屏下方重型區塊與互動後驗證提示（Modern Web Guidance） */
+:is(.recommendations, .support-panel, .feedback-panel) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 320px;
+}
+.feedback-field :is(input, textarea):user-invalid {
+  border-color: #d93848 !important;
+  box-shadow: 0 0 0 3px rgba(217, 56, 72, 0.16) !important;
+}
 progress.progress-track {
   display: block;
   appearance: none;
