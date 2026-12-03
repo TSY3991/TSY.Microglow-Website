@@ -15,7 +15,7 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://xduwufkfmzovlwcyodcp.supabase.co wss://xduwufkfmzovlwcyodcp.supabase.co"
     >
-    <script src="./scripts/theme-mode.js?v=20261114c"></script>
+    <script src="./scripts/theme-mode.js?v=20261203a"></script>
     <meta property="og:title" content="TSY 微光創作室｜TSY.Microglow">
     <meta property="og:description" content="TSY 微光創作室（TSY.Microglow）提供測驗練習、小遊戲、課程學習、創作與實用工具入口，並由 TSY 微光創作室持續維護。">
     <meta property="og:type" content="website">
@@ -104,7 +104,7 @@
       <aside class="side-panel" aria-label="主導覽">
         <div class="brand">
           <a class="brand-mark" href="./" aria-label="TSY 微光創作室 TSY.Microglow 首頁">
-            <img class="brand-logo" src="./assets/logo-mark.webp?v=20261012a" data-light-src="./assets/logo-mark.webp?v=20261012a" data-dark-src="./assets/logo-mark-dark.webp?v=20261114a" alt="TSY 微光創作室標誌" fetchpriority="high" width="256" height="241" decoding="async">
+            <img class="brand-logo" src="./assets/logo-mark.webp?v=20261012a" srcset="./assets/logo-mark.webp?v=20261012a 256w" sizes="(max-width: 680px) 104px, 128px" data-light-src="./assets/logo-mark.webp?v=20261012a" data-dark-src="./assets/logo-mark-dark.webp?v=20261114a" alt="TSY 微光創作室標誌" fetchpriority="high" width="256" height="241" decoding="async">
           </a>
           <span class="brand-copy">
             <a class="brand-name" href="./" aria-label="TSY 微光創作室 TSY.Microglow 首頁">
@@ -175,7 +175,7 @@
         </nav>
 
         <button class="explorer-status" id="explorerTrigger" type="button" aria-haspopup="dialog" aria-expanded="false">
-          <img class="mascot" src="./assets/explorer-mascot.webp" alt="微光探索者徽章頭像" width="256" height="256" decoding="async">
+          <img class="mascot" src="./assets/explorer-mascot.webp" srcset="./assets/explorer-mascot.webp 256w" sizes="44px" alt="微光探索者徽章頭像" width="256" height="256" decoding="async">
           <span class="explorer-info">
             <strong id="explorerRank">微光探索者</strong>
             <span id="explorerMeta">探索・學習・創造</span>
@@ -1010,7 +1010,7 @@
 
         <section class="support-panel" id="support" aria-labelledby="support-title">
           <div class="support-art">
-            <img src="./assets/explorer-mascot.webp" alt="微光創作室吉祥物支持插畫" width="256" height="256" loading="lazy" decoding="async">
+            <img src="./assets/explorer-mascot.webp" srcset="./assets/explorer-mascot.webp 256w" sizes="(max-width: 600px) 92px, 120px" alt="微光創作室吉祥物支持插畫" width="256" height="256" loading="lazy" decoding="async">
             <span class="support-heart" aria-hidden="true">♥</span>
           </div>
           <div class="support-copy">
@@ -1064,7 +1064,7 @@
     </div>
     <dialog class="explorer-dialog" id="explorerDialog" closedby="any" aria-labelledby="explorerDialogTitle">
       <div class="explorer-dialog-head">
-        <img class="mascot" src="./assets/explorer-mascot.webp" alt="微光探索者等級頭像" width="256" height="256" decoding="async" loading="lazy" fetchpriority="low">
+        <img class="mascot" src="./assets/explorer-mascot.webp" srcset="./assets/explorer-mascot.webp 256w" sizes="56px" alt="微光探索者等級頭像" width="256" height="256" decoding="async" loading="lazy" fetchpriority="low">
         <div>
           <h2 id="explorerDialogTitle" data-explorer-title>微光探索者</h2>
           <p data-explorer-summary></p>
@@ -1128,7 +1128,7 @@
         <button type="button" class="mascot-hide" id="mascotHide">讓小曜休息</button>
       </div>
       <button type="button" class="mascot-character" id="mascotGreet" aria-label="點小曜揮手，或拖曳小曜移動位置" title="點一下揮手，也可以拖曳小曜">
-        <img src="./assets/explorer-mascot.webp" width="256" height="256" alt="微光・小曜吉祥物" loading="lazy" decoding="async" id="mascotFallback">
+        <img src="./assets/explorer-mascot.webp" srcset="./assets/explorer-mascot.webp 256w" sizes="(max-width: 680px) 72px, 128px" width="256" height="256" alt="微光・小曜吉祥物" loading="lazy" decoding="async" id="mascotFallback">
         <canvas width="256" height="256" id="mascotCanvas" aria-hidden="true" hidden></canvas>
       </button>
       <button type="button" class="mascot-menu" id="mascotMenu" aria-controls="mascotControls" aria-expanded="false">微光・小曜</button>

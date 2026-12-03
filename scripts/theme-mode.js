@@ -17,6 +17,7 @@
     if (!logo) return;
     var source = theme === 'dark' ? logo.getAttribute('data-dark-src') : logo.getAttribute('data-light-src');
     if (source && logo.getAttribute('src') !== source) logo.setAttribute('src', source);
+    if (source && logo.hasAttribute('srcset')) logo.setAttribute('srcset', source + ' 256w');
   }
   function updateButton(button) {
     var dark = theme === 'dark';
