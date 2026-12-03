@@ -1,10 +1,10 @@
 /* Visual layer only; content, geometry and interactions remain in their existing files. */
 :root {
-  --microglow-style-version: 20261126a;
+  --microglow-style-version: 20261203c;
   --muted: #53625e;
   --radius: 14px;
-  --shadow: 0 4px 16px rgba(23, 62, 55, 0.06), 0 1px 3px rgba(23, 62, 55, 0.04);
-  --soft-shadow: 0 4px 14px rgba(38, 75, 54, 0.06);
+  --shadow: 0 10px 28px rgba(15, 45, 42, 0.06), 0 2px 6px rgba(15, 45, 42, 0.03);
+  --soft-shadow: 0 6px 18px rgba(15, 45, 42, 0.05);
 }
 html, body { overflow-x: clip; max-width: 100%; }
 a, button, input, select, textarea, summary, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
@@ -45,11 +45,32 @@ progress.progress-track::-moz-progress-bar {
   background: linear-gradient(90deg, var(--teal), var(--green, #36b879));
 }
 body { background: radial-gradient(ellipse at 12% 5%, rgba(181, 140, 66, .07), transparent 45%), radial-gradient(ellipse at 90% 20%, rgba(10, 136, 126, .07), transparent 50%), linear-gradient(#f5f6ed, #f9f8f0); }
-:is(.hero-banner, .hero-news, .feedback-panel, .support-panel, .explorer-dialog) { border-color: #c5d9cb; border-radius: 24px; box-shadow: var(--shadow); }
-:is(.tool-card, .news-item, .metric-card, .mission-card, .recommend-card, .primary-tool) { border-color: #c5d9cb; border-radius: 20px; box-shadow: var(--shadow); transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease; }
-:is(.tool-card, .primary-tool):hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(23, 62, 55, 0.09), 0 2px 6px rgba(23, 62, 55, 0.04); border-color: #a8cdb5; }
-:is(.search-box, .feedback-field input, .feedback-field textarea) { border-color: #c5d9cb; border-radius: 14px; }
+:root:not([data-theme="dark"]) :is(.hero-banner, .hero-news, .feedback-panel, .support-panel, .explorer-dialog, .support-dialog, .about-content) { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; box-shadow: var(--shadow); }
+:root:not([data-theme="dark"]) :is(.tool-card, .news-item, .metric-card, .mission-card, .recommend-card, .primary-tool, .about-summary) { background: #ffffff !important; border: 1px solid #e2e8f0 !important; border-radius: 20px; box-shadow: var(--shadow); transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease; }
+:root:not([data-theme="dark"]) :is(.tool-card, .primary-tool):hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(15, 45, 42, 0.09), 0 2px 8px rgba(15, 45, 42, 0.04); border-color: #a8cdb5 !important; }
+:root:not([data-theme="dark"]) :is(.search-box, .feedback-field input, .feedback-field textarea) { background: #f4f6f8; border-color: #dbe2ea; border-radius: 14px; }
 :is(.launch-button, .feedback-button, .news-toggle, .account-status-link) { border-radius: 14px; }
+/* 借鏡風格：純白高對比卡片 × 暖金膠囊主行動按鈕（保留原本整體米白青綠配色） */
+:is(.launch-button, .feedback-button, .support-donate, .about-summary a) {
+  border-radius: 999px !important;
+  border: 1px solid #eab308 !important;
+  color: #102527 !important;
+  background: linear-gradient(180deg, #ffe07d 0%, #f5c443 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 5px 14px rgba(234, 179, 8, 0.28) !important;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1), filter 180ms ease !important;
+}
+:is(.launch-button, .feedback-button, .support-donate, .about-summary a):hover {
+  transform: translateY(-1px) !important;
+  filter: brightness(1.03);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 8px 20px rgba(234, 179, 8, 0.38) !important;
+}
+:is(.launch-button, .feedback-button, .support-donate, .about-summary a):active {
+  transform: translateY(1px) scale(0.98) !important;
+  box-shadow: 0 2px 6px rgba(234, 179, 8, 0.22) !important;
+}
+.launch-button .arrow-symbol {
+  border-color: #102527 !important;
+}
 html body :is(a, button, [tabindex]):focus-visible { outline-color: #0a887e !important; box-shadow: 0 0 0 5px rgba(10, 136, 126, .14); }
 .skip-link { position:fixed; top:calc(12px + env(safe-area-inset-top,0px)); left:calc(12px + env(safe-area-inset-left,0px)); z-index:1000; padding:10px 16px; border-radius:12px; color:#102527; background:#8ee0cf; font-weight:800; transform:translateY(-180%); }
 .skip-link:focus-visible { transform:none; outline:3px solid #fff; outline-offset:3px; }
