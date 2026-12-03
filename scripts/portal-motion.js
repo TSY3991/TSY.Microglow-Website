@@ -187,7 +187,6 @@
       ".top-stat",
       ".feedback-panel"
     ].join(",");
-    const magnetSelector = ".launch-button, .follow-button, .feedback-button, .account-status-link";
     const banner = document.querySelector(".hero-banner");
 
     let frame = 0;
@@ -207,14 +206,6 @@
         spot.style.setProperty("--my", `${event.clientY - rect.top}px`);
       }
 
-      const magnet = target.closest(magnetSelector);
-      if (magnet) {
-        const rect = magnet.getBoundingClientRect();
-        const dx = (event.clientX - (rect.left + rect.width / 2)) / rect.width;
-        const dy = (event.clientY - (rect.top + rect.height / 2)) / rect.height;
-        magnet.style.translate = `${(dx * 10).toFixed(1)}px ${(dy * 8).toFixed(1)}px`;
-      }
-
       if (banner && banner.contains(target)) {
         const rect = banner.getBoundingClientRect();
         banner.style.setProperty("--px", ((event.clientX - rect.left) / rect.width - 0.5).toFixed(3));
@@ -230,8 +221,6 @@
     document.addEventListener("pointerout", (event) => {
       const from = event.target instanceof Element ? event.target : null;
       if (!from) return;
-      const magnet = from.closest(magnetSelector);
-      if (magnet && !magnet.contains(event.relatedTarget)) magnet.style.translate = "";
       if (banner && banner.contains(from) && !banner.contains(event.relatedTarget)) {
         banner.style.setProperty("--px", "0");
         banner.style.setProperty("--py", "0");

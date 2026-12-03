@@ -1,6 +1,6 @@
 /* Visual layer only; content, geometry and interactions remain in their existing files. */
 :root {
-  --microglow-style-version: 20261203c;
+  --microglow-style-version: 20261203d;
   --muted: #53625e;
   --radius: 14px;
   --shadow: 0 10px 28px rgba(15, 45, 42, 0.06), 0 2px 6px rgba(15, 45, 42, 0.03);
@@ -10,11 +10,6 @@ html, body { overflow-x: clip; max-width: 100%; }
 a, button, input, select, textarea, summary, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 button:active, .nav-item:active, .mobile-dock a:active, .category-tabs button:active, .account-status-link:active, .follow-button:active { transform: scale(0.97); }
 .explorer-close { min-width: 44px !important; min-height: 44px !important; width: 44px !important; height: 44px !important; }
-/* 延遲繪製首屏下方重型區塊與互動後驗證提示（Modern Web Guidance） */
-:is(.recommendations, .support-panel, .feedback-panel) {
-  content-visibility: auto;
-  contain-intrinsic-size: auto none auto 320px;
-}
 .feedback-field :is(input, textarea):user-invalid {
   border-color: #d93848 !important;
   box-shadow: 0 0 0 3px rgba(217, 56, 72, 0.16) !important;
@@ -486,7 +481,18 @@ html body :is(a, button, [tabindex]):focus-visible { outline-color: #0a887e !imp
   }
 }
 
-/* Hero 公告與右側視覺區高度平衡與防重疊：消除右下方 300px 空白與機器人文字重疊 */
+/* Hero 公告與右側視覺區：消除「最新消息」底下大空白與內距貼邊問題 */
+.hero-news {
+  padding: 20px !important;
+  align-self: start !important;
+  align-content: start !important;
+  gap: 12px !important;
+}
+
+.news-list {
+  gap: 8px !important;
+}
+
 #newsList[data-collapsed="true"] .news-item p {
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -496,16 +502,48 @@ html body :is(a, button, [tabindex]):focus-visible { outline-color: #0a887e !imp
 
 .news-item {
   padding: 11px 14px !important;
+  overflow: hidden;
+}
+
+.news-toggle {
+  margin-top: 2px !important;
 }
 
 .hero .hero-banner {
-  align-self: stretch !important;
+  align-self: start !important;
   margin-top: 0 !important;
-  min-height: 300px !important;
+  min-height: 280px !important;
   display: flex !important;
   flex-direction: column !important;
   justify-content: flex-start !important;
   padding: 26px 24px !important;
+}
+
+/* 確保搜尋框與所有按鈕可穩定點擊不被遮擋 */
+.section-bar search {
+  min-width: 0;
+  width: 100%;
+}
+.search-symbol {
+  pointer-events: none;
+}
+.primary-tool .launch-button,
+.feedback-button,
+.support-donate,
+.news-toggle,
+.category-tabs button,
+.about-summary a {
+  position: relative;
+  z-index: 2;
+}
+.dashboard {
+  padding-bottom: 96px !important;
+}
+.mascot-companion {
+  pointer-events: none !important;
+}
+.mascot-companion :is(.mascot-character, .mascot-menu, .mascot-controls) {
+  pointer-events: auto !important;
 }
 
 .hero-banner .banner-copy {
