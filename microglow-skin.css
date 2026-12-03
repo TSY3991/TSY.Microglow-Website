@@ -1,6 +1,6 @@
 /* Visual layer only; content, geometry and interactions remain in their existing files. */
 :root {
-  --microglow-style-version: 20261203d;
+  --microglow-style-version: 20261203e;
   --muted: #53625e;
   --radius: 14px;
   --shadow: 0 10px 28px rgba(15, 45, 42, 0.06), 0 2px 6px rgba(15, 45, 42, 0.03);
@@ -40,7 +40,7 @@ progress.progress-track::-moz-progress-bar {
   background: linear-gradient(90deg, var(--teal), var(--green, #36b879));
 }
 body { background: radial-gradient(ellipse at 12% 5%, rgba(181, 140, 66, .07), transparent 45%), radial-gradient(ellipse at 90% 20%, rgba(10, 136, 126, .07), transparent 50%), linear-gradient(#f5f6ed, #f9f8f0); }
-:root:not([data-theme="dark"]) :is(.hero-banner, .hero-news, .feedback-panel, .support-panel, .explorer-dialog, .support-dialog, .about-content) { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; box-shadow: var(--shadow); }
+:root:not([data-theme="dark"]) :is(.feedback-panel, .support-panel, .explorer-dialog, .support-dialog, .about-content) { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; box-shadow: var(--shadow); }
 :root:not([data-theme="dark"]) :is(.tool-card, .news-item, .metric-card, .mission-card, .recommend-card, .primary-tool, .about-summary) { background: #ffffff !important; border: 1px solid #e2e8f0 !important; border-radius: 20px; box-shadow: var(--shadow); transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease; }
 :root:not([data-theme="dark"]) :is(.tool-card, .primary-tool):hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(15, 45, 42, 0.09), 0 2px 8px rgba(15, 45, 42, 0.04); border-color: #a8cdb5 !important; }
 :root:not([data-theme="dark"]) :is(.search-box, .feedback-field input, .feedback-field textarea) { background: #f4f6f8; border-color: #dbe2ea; border-radius: 14px; }
@@ -154,7 +154,7 @@ html body :is(a, button, [tabindex]):focus-visible { outline-color: #0a887e !imp
   :root[data-theme="dark"] .news-toggle{ min-height:44px; color:#8ee0cf; background:#193336; border-color:rgba(142,224,207,.25); border-radius:999px; }
   :root[data-theme="dark"] html, :root[data-theme="dark"] body{ color-scheme:dark; background-color:var(--page); color:var(--ink); }
   :root[data-theme="dark"] :is(.app-shell,.dashboard,.hero-banner,.hero-news,.feedback-panel,.support-panel,.tool-card,.news-item,.metric-card,.mission-card,.recommend-card,.primary-tool,.explorer-dialog){ color:var(--ink); }
-  :root[data-theme="dark"] :is(.tool-card,.news-item,.metric-card,.mission-card,.recommend-card,.primary-tool,.hero-news,.feedback-panel,.support-panel){ background:var(--panel); border-color:var(--line); box-shadow:var(--shadow); }
+  :root[data-theme="dark"] :is(.tool-card,.news-item,.metric-card,.mission-card,.recommend-card,.primary-tool,.feedback-panel,.support-panel){ background:var(--panel); border-color:var(--line); box-shadow:var(--shadow); }
   :root[data-theme="dark"] :is(.muted,.text-muted,.news-date,.news-summary){ color:var(--muted); }
   :root[data-theme="dark"] .news-link{ color:var(--teal); }
   :root[data-theme="dark"] .about-content{ background:rgba(25,51,54,.96); border-color:rgba(142,224,207,.2); color:var(--ink); }
@@ -481,9 +481,9 @@ html body :is(a, button, [tabindex]):focus-visible { outline-color: #0a887e !imp
   }
 }
 
-/* Hero 公告與右側視覺區：消除「最新消息」底下大空白與內距貼邊問題 */
+/* Hero 公告區：無外層白框，消除「最新消息」底下多餘空白 */
 .hero-news {
-  padding: 20px !important;
+  padding: 4px 0 0 !important;
   align-self: start !important;
   align-content: start !important;
   gap: 12px !important;
@@ -507,16 +507,6 @@ html body :is(a, button, [tabindex]):focus-visible { outline-color: #0a887e !imp
 
 .news-toggle {
   margin-top: 2px !important;
-}
-
-.hero .hero-banner {
-  align-self: start !important;
-  margin-top: 0 !important;
-  min-height: 280px !important;
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: flex-start !important;
-  padding: 26px 24px !important;
 }
 
 /* 確保搜尋框與所有按鈕可穩定點擊不被遮擋 */
@@ -544,27 +534,6 @@ html body :is(a, button, [tabindex]):focus-visible { outline-color: #0a887e !imp
 }
 .mascot-companion :is(.mascot-character, .mascot-menu, .mascot-controls) {
   pointer-events: auto !important;
-}
-
-.hero-banner .banner-copy {
-  position: relative !important;
-  top: auto !important;
-  left: auto !important;
-  right: auto !important;
-  bottom: auto !important;
-  max-width: 100% !important;
-  z-index: 3 !important;
-  padding: 12px 16px !important;
-  border-radius: 16px !important;
-  background: rgba(255, 253, 245, 0.84) !important;
-  backdrop-filter: blur(8px) !important;
-  -webkit-backdrop-filter: blur(8px) !important;
-  border: 1px solid rgba(10, 136, 126, 0.16) !important;
-}
-
-:root[data-theme="dark"] .hero-banner .banner-copy {
-  background: rgba(16, 37, 39, 0.82) !important;
-  border-color: rgba(142, 224, 207, 0.22) !important;
 }
 
 /* 本週任務與三項指標在中型螢幕排成 3 欄，消除第 3 行右半邊空白 */
@@ -680,10 +649,6 @@ html body :is(a, button, [tabindex]):focus-visible { outline-color: #0a887e !imp
   .topbar .tsy-theme-toggle {
     border-radius: 14px !important;
     justify-content: center !important;
-  }
-  .hero .hero-banner {
-    min-height: 230px !important;
-    padding: 18px 16px !important;
   }
   .primary-tool {
     grid-template-columns: 44px minmax(0, 1fr) !important;
