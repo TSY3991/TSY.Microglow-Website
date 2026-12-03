@@ -1,10 +1,22 @@
 /* Visual layer only; content, geometry and interactions remain in their existing files. */
 :root {
-  --microglow-style-version: 20261126a;
-  --muted: #53625e;
+  --microglow-style-version: 20261203b;
+  --page: #0b1742;
+  --panel: #ffffff;
+  --panel-soft: #f3f5f9;
+  --ink: #0b1742;
+  --ink-soft: #334155;
+  --muted: #52627a;
+  --line: #e2e8f0;
+  --teal: #1d3b8b;
+  --teal-dark: #0b1742;
+  --teal-soft: #eef2ff;
+  --gold: #f5c443;
+  --gold-soft: #fef6db;
   --radius: 14px;
-  --shadow: 0 4px 16px rgba(23, 62, 55, 0.06), 0 1px 3px rgba(23, 62, 55, 0.04);
-  --soft-shadow: 0 4px 14px rgba(38, 75, 54, 0.06);
+  --shadow: 0 14px 36px rgba(7, 15, 43, 0.22), 0 2px 8px rgba(7, 15, 43, 0.1);
+  --soft-shadow: 0 8px 22px rgba(7, 15, 43, 0.14);
+  accent-color: #f5c443;
 }
 html, body { overflow-x: clip; max-width: 100%; }
 a, button, input, select, textarea, summary, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
@@ -27,30 +39,31 @@ progress.progress-track {
   height: 10px;
   overflow: clip;
   border-radius: 999px;
-  background: #e7dfd2;
+  background: #e2e8f0;
 }
 :root[data-theme="dark"] progress.progress-track {
-  background: #203d40;
+  background: #1e3170;
 }
 progress.progress-track::-webkit-progress-bar {
   background: transparent;
 }
 progress.progress-track::-webkit-progress-value {
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--teal), var(--green, #36b879));
+  background: linear-gradient(90deg, #f5c443, #ffe07d);
   transition: inline-size 240ms ease;
 }
 progress.progress-track::-moz-progress-bar {
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--teal), var(--green, #36b879));
+  background: linear-gradient(90deg, #f5c443, #ffe07d);
 }
-body { background: radial-gradient(ellipse at 12% 5%, rgba(181, 140, 66, .07), transparent 45%), radial-gradient(ellipse at 90% 20%, rgba(10, 136, 126, .07), transparent 50%), linear-gradient(#f5f6ed, #f9f8f0); }
-:is(.hero-banner, .hero-news, .feedback-panel, .support-panel, .explorer-dialog) { border-color: #c5d9cb; border-radius: 24px; box-shadow: var(--shadow); }
-:is(.tool-card, .news-item, .metric-card, .mission-card, .recommend-card, .primary-tool) { border-color: #c5d9cb; border-radius: 20px; box-shadow: var(--shadow); transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease; }
-:is(.tool-card, .primary-tool):hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(23, 62, 55, 0.09), 0 2px 6px rgba(23, 62, 55, 0.04); border-color: #a8cdb5; }
-:is(.search-box, .feedback-field input, .feedback-field textarea) { border-color: #c5d9cb; border-radius: 14px; }
+body { background: radial-gradient(ellipse at 14% 8%, rgba(245, 196, 67, 0.14), transparent 42%), radial-gradient(ellipse at 88% 18%, rgba(59, 130, 246, 0.18), transparent 48%), linear-gradient(180deg, #0b1742 0%, #112259 52%, #081234 100%); color: #0b1742; }
+body::before { display: none; }
+:is(.hero-banner, .hero-news, .feedback-panel, .support-panel, .explorer-dialog, .support-dialog, .about-content) { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; box-shadow: var(--shadow); }
+:is(.tool-card, .news-item, .metric-card, .mission-card, .recommend-card, .primary-tool) { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; box-shadow: var(--soft-shadow); transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease; }
+:is(.tool-card, .primary-tool):hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(7, 15, 43, 0.24); border-color: #f5c443; }
+:is(.search-box, .feedback-field input, .feedback-field textarea) { background: #f3f5f9 !important; border: 1px solid #dbe2ec !important; border-radius: 14px !important; color: #0b1742 !important; }
 :is(.launch-button, .feedback-button, .news-toggle, .account-status-link) { border-radius: 14px; }
-html body :is(a, button, [tabindex]):focus-visible { outline-color: #0a887e !important; box-shadow: 0 0 0 5px rgba(10, 136, 126, .14); }
+html body :is(a, button, [tabindex]):focus-visible { outline-color: #f5c443 !important; box-shadow: 0 0 0 4px rgba(245, 196, 67, .35); }
 .skip-link { position:fixed; top:calc(12px + env(safe-area-inset-top,0px)); left:calc(12px + env(safe-area-inset-left,0px)); z-index:1000; padding:10px 16px; border-radius:12px; color:#102527; background:#8ee0cf; font-weight:800; transform:translateY(-180%); }
 .skip-link:focus-visible { transform:none; outline:3px solid #fff; outline-offset:3px; }
 
@@ -101,21 +114,94 @@ html body :is(a, button, [tabindex]):focus-visible { outline-color: #0a887e !imp
   transform: translateY(-1px);
 }
 
-/* 主行動按鈕：穩重微圓角（14px）與立體微動效 */
-.launch-button {
-  min-height: 52px;
-  font-size: 1.05rem;
-  font-weight: 850;
-  border-radius: 14px !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 4px 0 #075e59, 0 8px 18px rgba(7, 99, 94, 0.22);
+/* 主行動按鈕：暖金微光膠囊按鈕與深海藍文字高對比（Microglow Midnight & Gold） */
+.launch-button,
+.feedback-button,
+.about-summary a {
+  min-height: 46px !important;
+  font-size: 0.96rem !important;
+  font-weight: 850 !important;
+  border-radius: 999px !important;
+  border: 1px solid #eab308 !important;
+  color: #0b1742 !important;
+  background: linear-gradient(180deg, #ffe07d 0%, #f5c443 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 6px 18px rgba(245, 196, 67, 0.35) !important;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1), filter 180ms ease !important;
 }
-.launch-button:hover {
-  transform: translateY(-2px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 6px 0 #075e59, 0 12px 24px rgba(7, 99, 94, 0.26);
+.launch-button:hover,
+.feedback-button:hover,
+.about-summary a:hover {
+  transform: translateY(-1px) !important;
+  filter: brightness(1.04);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 10px 24px rgba(245, 196, 67, 0.45) !important;
 }
-.launch-button:active {
-  transform: translateY(1px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 0 #075e59, 0 4px 10px rgba(7, 99, 94, 0.2);
+.launch-button:active,
+.feedback-button:active,
+.about-summary a:active {
+  transform: translateY(1px) scale(0.98) !important;
+  box-shadow: 0 2px 6px rgba(245, 196, 67, 0.25) !important;
+}
+.launch-button .arrow-symbol {
+  border-color: #0b1742 !important;
+}
+.support-donate {
+  border-radius: 999px !important;
+  border: 1px solid #eab308 !important;
+  color: #0b1742 !important;
+  background: linear-gradient(180deg, #ffe07d 0%, #f5c443 100%) !important;
+  box-shadow: 0 6px 18px rgba(245, 196, 67, 0.32) !important;
+}
+
+/* 側邊夜空導覽欄與夜空背景上的標題高對比調整 */
+.side-panel {
+  background: rgba(11, 23, 66, 0.92) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #f8fafc !important;
+}
+.brand-name strong { color: #ffffff !important; }
+.brand-name span { color: #fde68a !important; }
+.brand-about-link { color: #cbd5e1 !important; border-color: rgba(255, 255, 255, 0.2) !important; background: rgba(255, 255, 255, 0.08) !important; }
+.brand-island-link { color: #0b1742 !important; background: linear-gradient(180deg, #ffe07d, #f5c443) !important; border: 1px solid #eab308 !important; }
+.nav-heading { color: #94a3b8 !important; }
+.nav-item { color: #e2e8f0 !important; }
+.nav-item:hover { background: rgba(255, 255, 255, 0.1) !important; color: #ffffff !important; }
+.nav-item.active { background: linear-gradient(180deg, #ffe07d, #f5c443) !important; color: #0b1742 !important; box-shadow: 0 4px 12px rgba(245, 196, 67, 0.28) !important; }
+.explorer-status { background: rgba(255, 255, 255, 0.1) !important; border-color: rgba(255, 255, 255, 0.18) !important; color: #ffffff !important; }
+.explorer-status strong { color: #ffe07d !important; }
+.explorer-status span, .explorer-status small { color: #cbd5e1 !important; }
+.section-bar h2,
+.recommendations > h2 {
+  color: #ffffff !important;
+}
+.category-tabs button {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  color: #f8fafc !important;
+}
+.category-tabs button.active {
+  background: linear-gradient(180deg, #ffe07d, #f5c443) !important;
+  border-color: #eab308 !important;
+  color: #0b1742 !important;
+}
+.top-stat, .account-status-link {
+  background: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  color: #0b1742 !important;
+}
+.top-stat span, .account-status-link small { color: #52627a !important; }
+.top-stat strong, .account-status-link strong { color: #0b1742 !important; }
+.hero-banner {
+  background: radial-gradient(circle at 80% 25%, rgba(245, 196, 67, 0.22), transparent 52%), linear-gradient(135deg, #162b6b 0%, #0b1742 100%) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+.hero-banner .banner-copy {
+  background: rgba(255, 255, 255, 0.96) !important;
+  color: #0b1742 !important;
+  border-color: #e2e8f0 !important;
+}
+.hero-banner .banner-copy strong,
+.hero-banner .banner-copy span {
+  color: #0b1742 !important;
 }
 
 /* 頂部輔助資訊與深淺色切換微光質感 */
@@ -128,17 +214,17 @@ html body :is(a, button, [tabindex]):focus-visible { outline-color: #0a887e !imp
   border-radius: 14px;
 }
 
-  :root[data-theme="dark"]{ color-scheme:dark; --page:#102527; --panel:#193336; --panel-soft:#203d40; --ink:#f6f3e9; --ink-soft:#d4e2de; --muted:#b5c9c4; --line:rgba(223,243,238,.18); --teal:#8ee0cf; --teal-dark:#8ee0cf; --teal-soft:#204d48; --gold:#ffcf70; --gold-soft:#493b20; --red:#ffadb2; --shadow:0 16px 38px rgba(0,0,0,.34); --soft-shadow:0 6px 18px rgba(0,0,0,.24); }
-  :root[data-theme="dark"] body{ background:radial-gradient(ellipse at 12% 5%,#20413b,transparent 45%),radial-gradient(ellipse at 90% 20%,#163b3a,transparent 50%),linear-gradient(135deg,#102527,#193336); }
-  :root[data-theme="dark"] body::before{ background:radial-gradient(circle at 92% 34%,rgba(14,143,136,.08),transparent 24%); }
-  :root[data-theme="dark"] :is(.top-stat,.explorer-status,.site-counter){ background:#193336; color:#f6f3e9; border-color:rgba(142,224,207,.2); box-shadow:0 8px 24px #0005; }
-  :root[data-theme="dark"] .top-stat :is(span,small), :root[data-theme="dark"] .explorer-status :is(span,small), :root[data-theme="dark"] .site-counter :is(span,small){ color:#b5c9c4; }
-  :root[data-theme="dark"] .brand-island-link{ color:#102527; background:#8ee0cf; }
-  :root[data-theme="dark"] .nav-item.in-view{ color:#f6f3e9; background:#204d48; border-color:rgba(142,224,207,.25); }
-  :root[data-theme="dark"] .news-toggle{ min-height:44px; color:#8ee0cf; background:#193336; border-color:rgba(142,224,207,.25); border-radius:999px; }
+  :root[data-theme="dark"]{ color-scheme:dark; --page:#060d26; --panel:#111d4a; --panel-soft:#182761; --ink:#f8fafc; --ink-soft:#cbd5e1; --muted:#94a3b8; --line:rgba(245,196,67,.24); --teal:#ffe07d; --teal-dark:#ffe07d; --teal-soft:#1e3170; --gold:#f5c443; --gold-soft:#3d2f12; --red:#ffadb2; --shadow:0 18px 42px rgba(0,0,0,.45); --soft-shadow:0 8px 22px rgba(0,0,0,.3); }
+  :root[data-theme="dark"] body{ background:radial-gradient(ellipse at 14% 8%,rgba(245,196,67,.1),transparent 42%),linear-gradient(180deg,#060d26 0%,#0b1742 100%); }
+  :root[data-theme="dark"] :is(.top-stat,.account-status-link,.explorer-status,.site-counter){ background:#111d4a !important; color:#f8fafc !important; border-color:rgba(245,196,67,.25) !important; box-shadow:0 8px 24px #0006; }
+  :root[data-theme="dark"] .top-stat :is(span,small), :root[data-theme="dark"] .account-status-link small, :root[data-theme="dark"] .explorer-status :is(span,small), :root[data-theme="dark"] .site-counter :is(span,small){ color:#cbd5e1 !important; }
+  :root[data-theme="dark"] .top-stat strong, :root[data-theme="dark"] .account-status-link strong { color:#f8fafc !important; }
+  :root[data-theme="dark"] .brand-island-link{ color:#0b1742 !important; background:linear-gradient(180deg,#ffe07d,#f5c443) !important; }
+  :root[data-theme="dark"] .nav-item.in-view{ color:#f8fafc; background:#1e3170; border-color:rgba(245,196,67,.3); }
+  :root[data-theme="dark"] .news-toggle{ min-height:44px; color:#ffe07d; background:#111d4a; border-color:rgba(245,196,67,.3); border-radius:999px; }
   :root[data-theme="dark"] html, :root[data-theme="dark"] body{ color-scheme:dark; background-color:var(--page); color:var(--ink); }
-  :root[data-theme="dark"] :is(.app-shell,.dashboard,.hero-banner,.hero-news,.feedback-panel,.support-panel,.tool-card,.news-item,.metric-card,.mission-card,.recommend-card,.primary-tool,.explorer-dialog){ color:var(--ink); }
-  :root[data-theme="dark"] :is(.tool-card,.news-item,.metric-card,.mission-card,.recommend-card,.primary-tool,.hero-news,.feedback-panel,.support-panel){ background:var(--panel); border-color:var(--line); box-shadow:var(--shadow); }
+  :root[data-theme="dark"] :is(.app-shell,.dashboard,.hero-banner,.hero-news,.feedback-panel,.support-panel,.tool-card,.news-item,.metric-card,.mission-card,.recommend-card,.primary-tool,.explorer-dialog,.support-dialog){ color:var(--ink); }
+  :root[data-theme="dark"] :is(.tool-card,.news-item,.metric-card,.mission-card,.recommend-card,.primary-tool,.hero-news,.feedback-panel,.support-panel,.explorer-dialog,.support-dialog){ background:var(--panel) !important; border-color:var(--line) !important; box-shadow:var(--shadow); }
   :root[data-theme="dark"] :is(.muted,.text-muted,.news-date,.news-summary){ color:var(--muted); }
   :root[data-theme="dark"] .news-link{ color:var(--teal); }
   :root[data-theme="dark"] .about-content{ background:rgba(25,51,54,.96); border-color:rgba(142,224,207,.2); color:var(--ink); }
@@ -305,8 +391,8 @@ html body :is(a, button, [tabindex]):focus-visible { outline-color: #0a887e !imp
   gap: 14px 16px !important;
   min-height: 0 !important;
   padding: 20px !important;
-  background: linear-gradient(135deg, #fffdf5, #f2f9f5) !important;
-  border-color: rgba(10, 136, 126, 0.26) !important;
+  background: #ffffff !important;
+  border-color: #e2e8f0 !important;
 }
 
 .primary-tool::after,
@@ -316,8 +402,8 @@ html body :is(a, button, [tabindex]):focus-visible { outline-color: #0a887e !imp
 }
 
 :root[data-theme="dark"] .primary-tool {
-  background: linear-gradient(135deg, #193336, #203d40) !important;
-  border-color: rgba(142, 224, 207, 0.26) !important;
+  background: #111d4a !important;
+  border-color: rgba(245, 196, 67, 0.24) !important;
 }
 
 /* 徹底重置舊式 184px 圓圈與負向 inset 邊框（消除星號與方框重疊亂碼） */
@@ -332,8 +418,8 @@ html body :is(a, button, [tabindex]):focus-visible { outline-color: #0a887e !imp
   min-height: 48px !important;
   margin: 0 !important;
   border-radius: 14px !important;
-  border: 1px solid rgba(10, 136, 126, 0.22) !important;
-  background: rgba(14, 143, 136, 0.1) !important;
+  border: 1px solid #fde68a !important;
+  background: #fef6db !important;
   box-shadow: none !important;
 }
 
